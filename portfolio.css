@@ -116,7 +116,8 @@
     overflow: hidden;
     color: #f7f7f7;
     background: #080808;
-    animation: intro-exit 3.2s ease both;
+    --intro-handoff: 3.8s;
+    animation: intro-exit var(--intro-handoff) cubic-bezier(.65,0,.25,1) both;
   }
   .intro-art {
     position: relative;
@@ -126,6 +127,7 @@
     display: grid;
     place-content: center;
     text-align: center;
+    animation: intro-descent 1.8s .25s cubic-bezier(.2,.75,.25,1) both;
   }
   .intro-title {
     display: flex;
@@ -151,13 +153,14 @@
   }
   .intro-portrait {
     position: absolute;
-    inset: 52% auto auto 50%;
-    width: min(40vw, 50svh, 420px);
+    inset: 55% auto auto 50%;
+    width: min(58vw, 58svh, 440px);
     height: auto;
     aspect-ratio: 1;
     filter: grayscale(1) contrast(1.08);
     mask-image: radial-gradient(ellipse at center, #000 38%, transparent 73%);
-    animation: intro-portrait-in 2s .95s both;
+    transform: translate(-50%, -43%);
+    animation: intro-portrait-in .85s .9s ease-out both;
   }
   .intro-skip {
     position: absolute;
@@ -170,7 +173,7 @@
   .play-entrance .hero-copy > *,
   .play-entrance .hero-portrait {
     animation: entrance-rise .75s cubic-bezier(.2,.75,.25,1) both;
-    animation-delay: calc(2.72s + var(--hero-order, 0) * 105ms);
+    animation-delay: calc(3.46s + var(--hero-order, 0) * 105ms);
   }
   .play-entrance .hero-copy > :nth-child(2) { --hero-order: 1; }
   .play-entrance .hero-copy > :nth-child(3) { --hero-order: 2; }
@@ -178,7 +181,7 @@
   .play-entrance .hero-copy > :nth-child(5) { --hero-order: 4; }
   .play-entrance .hero-copy > :nth-child(6) { --hero-order: 5; }
   .play-entrance .hero-copy > :nth-child(7) { --hero-order: 6; }
-  .play-entrance #rotating-role { animation: role-reveal 1s steps(28, end) 3.05s both; }
+  .play-entrance #rotating-role { animation: role-reveal 1s steps(28, end) 3.8s both; }
   .portfolio-page .selected-projects .reveal.visible,
   .portfolio-page .timeline-item.reveal.visible {
     transition-delay: calc(var(--reveal-order, 0) * 85ms);
@@ -188,13 +191,16 @@
     to { opacity: 1; transform: none; }
   }
   @keyframes intro-exit {
-    0%, 77% { opacity: 1; }
-    100% { opacity: 0; }
+    0%, 80% { transform: translateY(0); }
+    100% { transform: translateY(-100%); }
+  }
+  @keyframes intro-descent {
+    from { translate: 0 -7svh; }
+    to { translate: 0 0; }
   }
   @keyframes intro-portrait-in {
-    0% { opacity: 0; transform: translate(-50%, -33%) scale(.88); }
-    54%, 79% { opacity: 1; transform: translate(-50%, -46%) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -70%) scale(1.04); }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   @keyframes entrance-rise {
     from { opacity: 0; transform: translateY(22px); }

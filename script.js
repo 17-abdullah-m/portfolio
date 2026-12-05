@@ -106,7 +106,7 @@ setInterval(() => {
   const element = $('#rotating-role');
   element.classList.add('role-exit');
   setTimeout(() => { roleIndex = (roleIndex + 1) % roles.length; element.textContent = roles[roleIndex]; element.classList.remove('role-exit'); }, 240);
-}, 4800);
+}, 5600);
 
 const projectFilters = $('.project-filters');
 projectFilters.hidden = false;
