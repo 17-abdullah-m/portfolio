@@ -2,7 +2,7 @@
 
 🚀 Personal Portfolio | Showcasing AI Agents, Automation, SaaS Applications & Modern Web Development Projects — Turning Ideas Into Real-World Solutions.
 
-An animated, responsive portfolio for Abdullah Malik, an AI Agent & Automation Developer focused on Python AI agents, workflow engineering, and vibe coding. The dark layout follows the reference screenshots supplied by the user.
+An animated, responsive portfolio for Abdullah Malik, an AI Agent & Automation Developer focused on Python AI agents, workflow engineering, and vibe coding. The monochrome layout and motion are adapted from the supplied portfolio video.
 
 ## Run
 
@@ -32,12 +32,12 @@ No application secrets or environment variables are required. Vercel account aut
 ## Features
 
 - Dark and light themes, with an optional saved preference
-- Profile card with pointer tilt, drag, keyboard controls, and a reversible face
+- Animated portfolio intro and a portrait with a hover transition
 - Rotating role text, animated background, a logo marquee, scroll reveals, and a pointer glow
 - Locally served Python, OpenAI, LangChain, FastAPI, n8n, Docker, and GitHub brand marks
 - Python agent development content, an agent-system concept, and an agent ecosystem guide
 - Skill category filters, expandable focus cards, and project concept dialogs
-- Floating navigation with active section tracking and mobile navigation
+- Fixed header with active section tracking, mobile navigation, and a floating portfolio guide
 - Accessible form labels, keyboard navigation, and reduced-motion support
 - A downloadable one-page PDF resume using the user's supplied details
 - A Blog section with a standalone, source-backed AI engineering article
@@ -51,13 +51,13 @@ Edit `profile.js` for the contact links, professional headline, and portrait sou
 
 ### Portrait
 
-`assets/portrait.png` is a square portrait prepared from the user's supplied photograph. The visible profile image and `profile.js` both point to this local asset. The card uses circular clipping in CSS. The monogram asset remains as a fallback if an image fails to load.
+`assets/portrait.png` is a square portrait prepared from the user's supplied photograph. The hero and `profile.js` both point to this local asset. The hero displays it in grayscale. The monogram asset remains as a fallback if an image fails to load.
 
 ### Credentials and projects
 
 The user provided Virtual University, Lahore, but no degree name, employment history, or earned certificates. Those details have not been invented. The Learning & Development section describes areas of technical exploration without claiming earned certificates. The selected project cards include Skydust Connection and DispatchPro, based on the user’s project source and documentation. ClientFlow is presented as an interface study until its specific project details are supplied. Recreated interface previews are labeled as illustrations or studies. Additional architecture concepts remain explicitly identified as concept studies. Ecosystem tools are described by their role in agent development rather than claimed certifications or proficiency ratings. Local logo provenance is documented in `assets/logos/NOTICE.md`.
 
-The live reference domain was blocked by the environment network policy. The supplied screenshots guided the visual design; original animation timing could not be inspected. The site implements its own card, cursor, marquee, title, and reveal animations.
+The site implements its own intro, portrait hover, marquee, role rotation, and scroll reveals. Motion effects respect the visitor’s reduced-motion preference.
 
 ## Environment
 

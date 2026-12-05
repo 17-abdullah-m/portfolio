@@ -1,7 +1,6 @@
 'use strict';
 const profile = window.portfolioProfile || {};
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -35,7 +34,7 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && !m
 document.addEventListener('click', event => { if (!mobileMenu.hidden && !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) closeMenu(); });
 window.matchMedia('(min-width: 1151px)').addEventListener('change', event => { if(event.matches) closeMenu(); });
 
-const navLinks = $$('.desktop-nav a, .floating-dock a, #mobile-nav a');
+const navLinks = $$('.desktop-nav a, #mobile-nav a');
 const sections = $$('main section[id]');
 function markSection(id) {
   navLinks.forEach(link => {
@@ -66,73 +65,37 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 reducedMotion.addEventListener('change', event => { if(event.matches) document.documentElement.classList.remove('motion-ready'); });
 
 // Fade between real focus areas; never advertise unprovided credentials.
-const roles = ['AI Agent Developer', 'Python Agent Developer', 'Automation Engineer', 'AI-Assisted Developer'];
+const roles = ['AI Agent & Automation Developer', 'Python AI Agents', 'n8n Workflows', 'Vibe Coding'];
 let roleIndex = 0;
 setInterval(() => {
   if(reducedMotion.matches || document.hidden) return;
   const element = $('#rotating-role');
   element.classList.add('role-exit');
-  setTimeout(() => { roleIndex = (roleIndex + 1) % roles.length; element.textContent = roles[roleIndex]; $('#role-article').textContent = /^[aeiou]/i.test(roles[roleIndex]) ? 'an' : 'a'; element.classList.remove('role-exit'); }, 240);
+  setTimeout(() => { roleIndex = (roleIndex + 1) % roles.length; element.textContent = roles[roleIndex]; element.classList.remove('role-exit'); }, 240);
 }, 3400);
 
-const card = $('#profile-card');
-let pointerStart = null, hasDragged = false, suppressClick = false;
-const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-function resetCard() {
-  card.style.setProperty('--rx','0deg'); card.style.setProperty('--ry','0deg');
-  card.style.setProperty('--drag-x','0px'); card.style.setProperty('--drag-y','0px');
-}
-card.addEventListener('pointermove', event => {
-  if(reducedMotion.matches || event.pointerType !== 'mouse') return;
-  const bounds = card.getBoundingClientRect();
-  const x = clamp((event.clientX - bounds.left) / bounds.width, 0, 1);
-  const y = clamp((event.clientY - bounds.top) / bounds.height, 0, 1);
-  card.style.setProperty('--shine-x',`${x*100}%`); card.style.setProperty('--shine-y',`${y*100}%`);
-  card.style.setProperty('--rx',`${(0.5-y)*12}deg`); card.style.setProperty('--ry',`${(x-0.5)*16}deg`);
-  if(pointerStart) {
-    const dx = event.clientX - pointerStart.x, dy = event.clientY - pointerStart.y;
-    if(Math.hypot(dx,dy)>5) { hasDragged = true; card.classList.add('dragging'); }
-    card.style.setProperty('--drag-x',`${clamp(dx*.3,-38,38)}px`); card.style.setProperty('--drag-y',`${clamp(dy*.2,-26,26)}px`);
-  }
+const projectFilters = $('.project-filters');
+projectFilters.hidden = false;
+const filterButtons = $$('[data-project-filter]', projectFilters);
+const projects = $$('[data-project-category]');
+projectFilters.addEventListener('click', event => {
+  const button = event.target.closest('[data-project-filter]');
+  if (!button) return;
+  const category = button.dataset.projectFilter;
+  filterButtons.forEach(filter => {
+    filter.classList.toggle('active', filter === button);
+    filter.setAttribute('aria-pressed', String(filter === button));
+  });
+  projects.forEach(project => {
+    project.hidden = category !== 'all' && project.dataset.projectCategory !== category;
+  });
 });
-card.addEventListener('pointerdown', event => {
-  if(event.pointerType !== 'mouse' || event.button !== 0 || reducedMotion.matches) return;
-  pointerStart = {x:event.clientX,y:event.clientY}; hasDragged = false; card.setPointerCapture(event.pointerId);
-});
-function finishDrag() {
-  suppressClick = hasDragged; pointerStart = null; hasDragged = false; card.classList.remove('dragging'); resetCard();
-}
-card.addEventListener('pointerup', finishDrag);
-card.addEventListener('pointercancel', finishDrag);
-card.addEventListener('lostpointercapture', () => { pointerStart=null; card.classList.remove('dragging'); resetCard(); });
-card.addEventListener('pointerleave', () => { if(!pointerStart) resetCard(); });
-card.addEventListener('blur', resetCard);
-card.addEventListener('click', () => {
-  if(suppressClick) { suppressClick=false; return; }
-  const flipped = card.classList.toggle('flipped'); card.setAttribute('aria-pressed',String(flipped));
-  card.setAttribute('aria-label',flipped ? 'Profile card back. Click to return to Abdullah’s details.' : 'Abdullah’s interactive profile card. Click to flip; use arrow keys to tilt.');
-});
-card.addEventListener('keydown', event => {
-  const transforms = {ArrowLeft:['--ry','-13deg'],ArrowRight:['--ry','13deg'],ArrowUp:['--rx','13deg'],ArrowDown:['--rx','-13deg']};
-  if(transforms[event.key] && !reducedMotion.matches) {event.preventDefault(); const [key,value]=transforms[event.key];card.style.setProperty(key,value);}
-});
-card.addEventListener('keyup', event => { if(event.key.startsWith('Arrow')) resetCard(); });
 
-if(finePointer.matches && !reducedMotion.matches) {
-  const spark = $('.pointer-spark'), glow = $('.cursor-glow'); let framePending=false, px=0,py=0;
-  document.addEventListener('pointermove', event => {
-    if(event.pointerType !== 'mouse') return;
-    px=event.clientX;py=event.clientY;
-    if(!framePending) { framePending=true; requestAnimationFrame(()=>{
-      if(!reducedMotion.matches) {
-        spark.style.opacity='.95';spark.style.transform=`translate(${px+12}px,${py+14}px) rotate(-15deg)`;
-        glow.style.opacity='1';glow.style.transform=`translate(${px-220}px,${py-220}px)`;
-      }
-      framePending=false;
-    }); }
-  }, {passive:true});
-  document.documentElement.addEventListener('pointerleave',()=>{spark.style.opacity='0';glow.style.opacity='0';});
-}
+const guide = $('#portfolio-guide');
+const guideLauncher = $('.guide-launcher');
+guideLauncher.hidden = false;
+guideLauncher.addEventListener('click', () => guide.showModal());
+$$('a[href^="#"]', guide).forEach(link => link.addEventListener('click', () => guide.close()));
 
 $$('[data-filter]').forEach(button => button.addEventListener('click', () => {
   const category = button.dataset.filter;
