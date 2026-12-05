@@ -105,26 +105,104 @@
   scale: .86;
 }
 .portfolio-page .back-top { bottom: 86px; right: 22px; }
-.portfolio-intro { display: none; }
 @media (prefers-reduced-motion: no-preference) {
+  .portfolio-page .hero-copy { animation: none; }
   .portfolio-intro {
     display: grid;
     position: fixed;
     inset: 0;
     z-index: 100;
-    place-content: center;
-    justify-items: center;
+    place-items: center;
+    overflow: hidden;
     color: #f7f7f7;
     background: #080808;
-    pointer-events: none;
-    animation: intro-exit 1.2s both;
+    animation: intro-exit 3.2s ease both;
   }
-  .portfolio-intro span { letter-spacing: .35em; font-size: clamp(10px, 1.8vw, 20px); }
-  .portfolio-intro strong { font-size: clamp(3rem, 13vw, 11rem); line-height: 1; letter-spacing: -.08em; }
+  .intro-art {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 58vh;
+    display: grid;
+    place-content: center;
+    text-align: center;
+  }
+  .intro-title {
+    display: flex;
+    justify-content: center;
+    font-size: min(16.9vw, 17rem);
+    line-height: .95;
+    letter-spacing: -.075em;
+    perspective: 800px;
+  }
+  .intro-title span {
+    display: inline-block;
+    color: transparent;
+    background: linear-gradient(#fff 25%, #919191 90%) text;
+    animation: intro-letter .65s cubic-bezier(.2,.75,.25,1) both;
+    animation-delay: calc(.05s + var(--letter) * 52ms);
+  }
+  .intro-name {
+    margin-bottom: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .38em;
+    font-size: clamp(10px, 1.4vw, 20px);
+    animation: entrance-rise .55s .52s both;
+  }
+  .intro-portrait {
+    position: absolute;
+    inset: 52% auto auto 50%;
+    width: min(40vw, 50svh, 420px);
+    height: auto;
+    aspect-ratio: 1;
+    filter: grayscale(1) contrast(1.08);
+    mask-image: radial-gradient(ellipse at center, #000 38%, transparent 73%);
+    animation: intro-portrait-in 2s .95s both;
+  }
+  .intro-skip {
+    position: absolute;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    padding: .45rem .85rem;
+    border: 1px solid #707070;
+    border-radius: 30px;
+    font-size: .8rem;
+  }
+  .play-entrance .hero-copy > *,
+  .play-entrance .hero-portrait {
+    animation: entrance-rise .75s cubic-bezier(.2,.75,.25,1) both;
+    animation-delay: calc(2.72s + var(--hero-order, 0) * 105ms);
+  }
+  .play-entrance .hero-copy > :nth-child(2) { --hero-order: 1; }
+  .play-entrance .hero-copy > :nth-child(3) { --hero-order: 2; }
+  .play-entrance .hero-copy > :nth-child(4) { --hero-order: 3; }
+  .play-entrance .hero-copy > :nth-child(5) { --hero-order: 4; }
+  .play-entrance .hero-copy > :nth-child(6) { --hero-order: 5; }
+  .play-entrance .hero-copy > :nth-child(7) { --hero-order: 6; }
+  .play-entrance #rotating-role { animation: role-reveal 1s steps(28, end) 3.05s both; }
+  .portfolio-page .selected-projects .reveal.visible,
+  .portfolio-page .timeline-item.reveal.visible {
+    transition-delay: calc(var(--reveal-order, 0) * 85ms);
+  }
+  @keyframes intro-letter {
+    from { opacity: 0; transform: translateY(.38em) rotateX(-58deg); }
+    to { opacity: 1; transform: none; }
+  }
   @keyframes intro-exit {
-    0% { opacity: 1; clip-path: inset(0); }
-    62% { opacity: 1; clip-path: inset(0); }
-    100% { opacity: 0; clip-path: inset(0 0 100%); visibility: hidden; }
+    0%, 77% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes intro-portrait-in {
+    0% { opacity: 0; transform: translate(-50%, -33%) scale(.88); }
+    54%, 79% { opacity: 1; transform: translate(-50%, -46%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -70%) scale(1.04); }
+  }
+  @keyframes entrance-rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes role-reveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
   }
 }
 .guide-launcher {

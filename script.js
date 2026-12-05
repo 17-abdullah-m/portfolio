@@ -4,6 +4,37 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
+const intro = $('.portfolio-intro');
+const introSkip = $('.intro-skip');
+const heroTitle = $('#hero-title');
+
+if (!reducedMotion.matches && !window.location.hash) {
+  const finishIntro = (focusHero = false) => {
+    if (intro.hidden) return;
+    const moveFocus = focusHero || intro.contains(document.activeElement);
+    intro.hidden = true;
+    if (moveFocus) {
+      heroTitle.tabIndex = -1;
+      heroTitle.focus({preventScroll: true});
+    }
+  };
+  intro.hidden = false;
+  document.body.classList.add('play-entrance');
+  intro.addEventListener('animationend', event => {
+    if (event.target === intro) finishIntro();
+  });
+  introSkip.addEventListener('click', () => {
+    document.body.classList.remove('play-entrance');
+    finishIntro(true);
+  });
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) {
+      document.body.classList.remove('play-entrance');
+      finishIntro();
+    }
+  });
+}
+
 // Saved theme is optional: all interactions continue to work if storage is blocked.
 const themeButton = $('.theme-toggle');
 function setTheme(theme) {
@@ -60,6 +91,9 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
   }, {threshold: .06, rootMargin: '0px 0px 30px 0px'});
+  $$('.selected-projects .project, .timeline-item').forEach((element, index) => {
+    element.style.setProperty('--reveal-order', index % 3);
+  });
   $$('.reveal').forEach(element => revealObserver.observe(element));
 }
 reducedMotion.addEventListener('change', event => { if(event.matches) document.documentElement.classList.remove('motion-ready'); });
@@ -68,11 +102,11 @@ reducedMotion.addEventListener('change', event => { if(event.matches) document.d
 const roles = ['AI Agent & Automation Developer', 'Python AI Agents', 'n8n Workflows', 'Vibe Coding'];
 let roleIndex = 0;
 setInterval(() => {
-  if(reducedMotion.matches || document.hidden) return;
+  if(reducedMotion.matches || document.hidden || !intro.hidden) return;
   const element = $('#rotating-role');
   element.classList.add('role-exit');
   setTimeout(() => { roleIndex = (roleIndex + 1) % roles.length; element.textContent = roles[roleIndex]; element.classList.remove('role-exit'); }, 240);
-}, 3400);
+}, 4800);
 
 const projectFilters = $('.project-filters');
 projectFilters.hidden = false;
